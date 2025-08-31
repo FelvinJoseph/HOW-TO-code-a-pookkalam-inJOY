@@ -1,0 +1,46 @@
+#outer layer
+c1= circle(r=150, fill="black")
+r1 = rectangle (w=210,h=210,fill="brown", stroke="brown") | repeat (15,rotate(50))
+r2 = rectangle (w=195,h=195,fill="red", stroke="red")|rotate(15) | repeat (15,rotate(50))
+r3 = rectangle (w=179,h=179,fill="orange", stroke="orange")|rotate(0) | repeat (15,rotate(50))
+r4 = rectangle (w=162,h=162,fill="yellow", stroke="yellow")|rotate(15) | repeat (15,rotate(50))
+r5 = rectangle (w=144,h=144,fill="white", stroke="white")|rotate(0) | repeat (15,rotate(50))
+show(c1,r1,r2,r3,r4,r5)
+
+#green polygons
+p1=point(x=75,y=10)
+p2=point(x=75,y=-10)
+p4=point(x=85,y=-20)
+p3=point(x=85,y=20)
+p5=point(95,0)
+s1=polygon([p1,p2,p4,p5,p3],fill="green",stroke="none")
+s2=polygon([p1,p2,p4,p5,p3],fill="limegreen",stroke="none")
+s3=polygon([p1,p2,p4,p5,p3],fill="lightgreen",stroke="none")
+f1 = s1  | repeat(20, rotate(30))
+f2 = s2 | repeat(20, rotate(30)) | scale(0.95)
+f3 = s3 | repeat(20, rotate(30)) | scale(0.90)
+f=f1+f2+f3
+show(f)
+
+#inner strokes
+e1=ellipse(w=185,h=8,fill="magenta",stroke="purple",stroke_width=3)| repeat(60,rotate(5))|scale(0.7)|translate(x=0,y=0)
+show(e1)
+c2=circle(r=45,fill="red",stroke="none")
+show(c2)
+e2=ellipse(w=90,h=45,fill="none",stroke="yellow",stroke_width=2)|repeat(15,rotate(20))
+show(e2)
+c3=circle(r=20,fill="white",stroke="black",stroke_width=2)
+show(c3)
+
+#tinkerhub logo
+def tinkerhub():
+    r1 = rectangle(w=105, h=50, fill='#2CC0CF', stroke='none', x=-45, y=70) 
+    r2 = rectangle(w=50, h=50, fill='#2078F9', stroke='none', x=50, y=70)
+    l1 = r1 + r2
+    l2 = rectangle(w=175, h=50, fill='#FECD3D', stroke='none', x=-12, y=0) 
+    r1 = rectangle(w=70, h=50, fill='#EE3C35', stroke='none', x=-65, y=-70) 
+    r2 = rectangle(w=42, h=50, fill='#91BF23', stroke='none', x=0, y=-70) 
+    r3 = rectangle(w=42, h=50, fill='#045768', stroke='none', x=52, y=-70) 
+    l3 = r1 + r2 + r3
+    return combine([l1, l2, l3]) | scale(0.12) | translate(x=1)
+logo = tinkerhub()
